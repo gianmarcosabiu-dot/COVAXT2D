@@ -1,0 +1,7 @@
+id,flag
+ID001,duplicate_no_data
+ID002,prior_covid
+ID003,immunosuppression
+ID004,categorical_measure
+ID005,borderline_concentration
+ID006,hba1c_outlier

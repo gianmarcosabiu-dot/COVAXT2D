@@ -1,0 +1,240 @@
+
+
+==== 1. PARTICIPANT FLOW ====
+ step                                                        n  
+ Type 2 diabetes cohort                                      228
+ Excluded: baseline anti-S >=0.8 U/mL                         22
+ Excluded: duplicate record without data                       1
+ Excluded: no titer after second dose                         20
+ Evaluable                                                   185
+ Excluded: documented SARS-CoV-2 infection before first dose   1
+ Excluded: immunosuppressive therapy                           1
+ Eligible                                                    183
+ No creatinine (none had albuminuria)                         25
+ Creatinine but no albuminuria                                20
+ Analyzed                                                    138
+ Of whom: KDIGO-recognized measures                          105
+
+Albuminuria by vaccine:
+     
+      BNT162b2 mRNA-1273 Sum
+  A1        48        55 103
+  A2        11        17  28
+  A3         4         3   7
+  Sum       63        75 138
+
+Albuminuria by type of measure:
+               
+                A1 A2 A3
+  ACR           77 18  5
+  categorical    3  1  1
+  concentration 23  9  1
+
+
+==== 2. TIMING OF BASELINE MEASURES (days from first dose) ====
+              n median     Q1    Q3  min max after_dose1 outside_6mo
+Creatinine  138  -27.5 -83.75  9.00 -210 196          44           4
+Albuminuria 138  -25.5 -85.75 12.75 -210 196          47           5
+HbA1c       137  -26.0 -80.00 11.00 -210 196          44           4
+     dose1_from        dose1_to dose2_estimated     T2_censored        T1_floor        miss_BMI      miss_HbA1c     albA1_after    albA23_after 
+   "2021-03-29"    "2021-04-14"            "47"             "1"             "5"            "13"             "1"            "33"            "14" 
+
+
+==== 3. TABLE S1: characteristics by albuminuria (median [IQR] or n (%)) ====
+ Characteristic                    N   All              A1               A2-A3             P     
+ Age, years                        138 69 [61–73]       68 [61–73]       69 [60–72]        1.00  
+ Women                             138 57 (41)          46 (45)          11 (31)           0.23  
+ mRNA-1273 vaccine                 138 75 (54)          55 (53)          20 (57)           0.84  
+ Diabetes duration, years          138 13 [7–18]        12 [8–17]        15 [5–20]         0.80  
+ BMI, kg/m²                        125 28.4 [25.5–31.9] 27.7 [24.7–31.6] 29.7 [27.4–32.6]  0.07  
+ HbA1c, %                          137 7.0 [6.5–7.7]    7.0 [6.5–7.7]    7.3 [6.8–7.7]     0.23  
+ HbA1c, mmol/mol                   137 53 [48–61]       53 [47–61]       56 [51–60]        0.23  
+ eGFR, mL/min/1.73 m²              138 88 [62–96]       89 [73–96]       82 [52–95]        0.09  
+ eGFR <60 mL/min/1.73 m²           138 30 (22)          16 (16)          14 (40)           0.004 
+ ACR, mg/g (quantitative ACR only) 100 10.0 [3.6–23.2]  7.0 [2.6–12.0]   77.6 [54.8–276.5] <0.001
+ Current smoking                   138 18 (13)          14 (14)          4 (11)            1.00  
+ Hypertension                      138 103 (75)         73 (71)          30 (86)           0.11  
+ Heart disease                     138 33 (24)          21 (20)          12 (34)           0.11  
+ Cerebrovascular disease           138 16 (12)          12 (12)          4 (11)            1.00  
+ Peripheral vascular disease       138 12 (9)           8 (8)            4 (11)            0.50  
+ Retinopathy                       138 21 (15)          11 (11)          10 (29)           0.03  
+ Neuropathy                        138 17 (12)          10 (10)          7 (20)            0.14  
+ Cancer                            137 11 (8)           6 (6)            5 (15)            0.14  
+ Insulin                           138 64 (46)          47 (46)          17 (49)           0.85  
+ GLP-1 receptor agonist            138 41 (30)          29 (28)          12 (34)           0.52  
+ SGLT2 inhibitor                   138 43 (31)          31 (30)          12 (34)           0.68  
+ Metformin                         138 99 (72)          72 (70)          27 (77)           0.52  
+ ACE inhibitor or ARB              138 81 (59)          60 (58)          21 (60)           1.00  
+ Anti-S after first dose, U/mL     138 26.1 [5.8–122.4] 30.4 [8.9–141.6] 17.2 [4.1–78.9]   0.12  
+ Anti-S after second dose, U/mL    138 1456 [472–3414]  1821 [541–3744]  682 [417–1474]    0.01  
+
+
+==== 4. TABLE S2: analyzed vs eligible but not analyzed ====
+ Characteristic                 N   All             Analyzed        Not analyzed    P   
+ Age, years                     183 69 [62–73]      69 [61–73]      69 [65–73]      0.17
+ Women                          183 70 (38)         57 (41)         13 (29)         0.16
+ mRNA-1273 vaccine              183 102 (56)        75 (54)         27 (60)         0.60
+ Diabetes duration, years       183 12 [7–18]       13 [7–18]       11 [8–16]       0.66
+ eGFR, mL/min/1.73 m²           158 88 [63–96]      88 [62–96]      87 [77–93]      0.94
+ Anti-S after second dose, U/mL 183 1464 [501–3420] 1456 [472–3414] 1697 [612–3513] 0.87
+
+
+==== 5. PRIMARY ANALYSIS: full models ====
+
+-- M1 
+
+Call:
+lm(formula = as.formula(paste(y, "~", expo, "+", cov)), data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.1088 -0.3303  0.0313  0.3061  1.2495 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       3.26690    0.37856    8.63  1.6e-14 ***
+albuminuriaA2-A3 -0.29749    0.10593   -2.81   0.0057 ** 
+vaccinemRNA-1273  0.51223    0.09279    5.52  1.7e-07 ***
+age              -0.00483    0.00564   -0.86   0.3935    
+sexF             -0.06024    0.09588   -0.63   0.5309    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.537 on 133 degrees of freedom
+Multiple R-squared:  0.233,	Adjusted R-squared:  0.21 
+F-statistic: 10.1 on 4 and 133 DF,  p-value: 3.64e-07
+
+
+-- M2 
+
+Call:
+lm(formula = as.formula(paste(y, "~", expo, "+", cov)), data = dat)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2.0788 -0.2825  0.0197  0.3321  1.0876 
+
+Coefficients:
+                 Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       3.83350    0.54001    7.10  7.0e-11 ***
+albuminuriaA2-A3 -0.32739    0.10744   -3.05   0.0028 ** 
+vaccinemRNA-1273  0.52739    0.09297    5.67  8.5e-08 ***
+age              -0.00891    0.00627   -1.42   0.1577    
+sexF             -0.04585    0.09597   -0.48   0.6336    
+eGFR             -0.00371    0.00254   -1.47   0.1452    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.535 on 132 degrees of freedom
+Multiple R-squared:  0.245,	Adjusted R-squared:  0.217 
+F-statistic: 8.57 on 5 and 132 DF,  p-value: 4.68e-07
+
+
+-- M3 
+
+Call:
+lm(formula = as.formula(paste(y, "~", expo, "+", cov)), data = dat)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-1.992 -0.294 -0.012  0.318  1.151 
+
+Coefficients:
+                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)       3.834698   0.758690    5.05  1.7e-06 ***
+albuminuriaA2-A3 -0.282081   0.112687   -2.50    0.014 *  
+vaccinemRNA-1273  0.491378   0.099602    4.93  2.8e-06 ***
+age              -0.008932   0.007039   -1.27    0.207    
+sexF             -0.070345   0.101682   -0.69    0.490    
+eGFR             -0.004443   0.002846   -1.56    0.121    
+HbA1c            -0.001688   0.004215   -0.40    0.690    
+BMI               0.005846   0.010558    0.55    0.581    
+duration          0.000881   0.007124    0.12    0.902    
+insulin          -0.080617   0.112348   -0.72    0.474    
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.532 on 114 degrees of freedom
+  (14 observations deleted due to missingness)
+Multiple R-squared:  0.249,	Adjusted R-squared:  0.189 
+F-statistic: 4.19 on 9 and 114 DF,  p-value: 0.000107
+
+
+
+==== 6. ALL RESULTS ====
+ set           analysis                                     model                  n   beta   beta_lo beta_hi scale        est    lo     hi     p     
+ Primary       A2-A3 vs A1                                  M1                     138 -0.297 -0.507  -0.088  % difference -49.60 -68.90 -18.30 0.0057
+ Primary       A2-A3 vs A1                                  M2                     138 -0.327 -0.540  -0.115  % difference -52.90 -71.20 -23.20 0.0028
+ Primary       A2-A3 vs A1                                  M3                     124 -0.282 -0.505  -0.059  % difference -47.80 -68.80 -12.70 0.0137
+ Secondary 1   log2 ACR, per doubling                       M1                     100 -0.064 -0.111  -0.018  % difference -13.80 -22.50  -4.10 0.0069
+ Secondary 1   log2 ACR, per doubling                       M2                     100 -0.073 -0.121  -0.024  % difference -15.40 -24.30  -5.50 0.0036
+ Secondary 1   log2 ACR, per doubling                       M3                      94 -0.072 -0.123  -0.021  % difference -15.30 -24.70  -4.80 0.0060
+ Secondary 2   Trend across A1, A2, A3                      M1                     138 -0.189 -0.353  -0.025  % difference -35.30 -55.70  -5.70 0.0240
+ Secondary 2   Trend across A1, A2, A3                      M2                     138 -0.225 -0.394  -0.055  % difference -40.40 -59.60 -12.00 0.0096
+ Secondary 2   Trend across A1, A2, A3                      M3                     124 -0.191 -0.366  -0.016  % difference -35.60 -56.90  -3.70 0.0322
+ Secondary 2   A2 vs A1                                     M2                     131 -0.350 -0.579  -0.121  % difference -55.30 -73.60 -24.30 0.0030
+ Secondary 2   A3 vs A1                                     M2                     110 -0.226 -0.662   0.210  % difference -40.60 -78.20  62.20 0.3068
+ Secondary 3   eGFR, per +10 mL/min/1.73 m²                 M1                     138 -0.022 -0.073   0.028  % difference  -5.00 -15.50   6.70 0.3826
+ Secondary 3   eGFR, per +10 mL/min/1.73 m²                 M1 + albuminuria       138 -0.037 -0.087   0.013  % difference  -8.20 -18.20   3.00 0.1452
+ Secondary 3   eGFR, per +10 mL/min/1.73 m²                 M3 without albuminuria 124 -0.033 -0.090   0.024  % difference  -7.30 -18.70   5.60 0.2520
+ Secondary 3   eGFR <60 vs ≥60                              M1                     138  0.029 -0.202   0.261  % difference   7.00 -37.20  82.20 0.8018
+ Secondary 3   eGFR <60 vs ≥60                              M1 + albuminuria       138  0.118 -0.114   0.350  % difference  31.20 -23.20 123.90 0.3173
+ Secondary 3   eGFR <60 vs ≥60                              M3 without albuminuria 124  0.090 -0.168   0.347  % difference  22.90 -32.00 122.10 0.4918
+ Secondary 4   Albuminuria x vaccine interaction            M2                     138  0.075 -0.347   0.497  % difference  18.90 -55.00 213.90 0.7254
+ Secondary 4   A2-A3 vs A1, BNT162b2                        M2 + interaction        63 -0.370 -0.693  -0.048  % difference -57.40 -79.70 -10.50 0.0247
+ Secondary 4   A2-A3 vs A1, mRNA-1273                       M2 + interaction        75 -0.295 -0.574  -0.016  % difference -49.30 -73.40  -3.70 0.0381
+ Secondary 5   After first dose, A2-A3 vs A1                M1                     138 -0.262 -0.580   0.057  % difference -45.20 -73.70  13.90 0.1064
+ Secondary 5   After first dose, A2-A3 vs A1                M2                     138 -0.306 -0.629   0.017  % difference -50.60 -76.50   3.90 0.0627
+ Secondary 5   After first dose, A2-A3 vs A1                M3                     124 -0.241 -0.578   0.096  % difference -42.60 -73.60  24.60 0.1587
+ Secondary 6   Lowest quartile of titer, A2-A3 vs A1        M1                     138  0.457 -0.491   1.387  OR             1.58   0.61   4.00 0.3356
+ Secondary 6   Lowest quartile of titer, A2-A3 vs A1        M2                     138  0.639 -0.339   1.612  OR             1.90   0.71   5.01 0.1948
+ Secondary 6   Lowest quartile of titer, A2-A3 vs A1        M3                     124  0.360 -0.715   1.410  OR             1.43   0.49   4.09 0.5023
+ Sensitivity 1 KDIGO-recognized measures only               M1                     105 -0.295 -0.548  -0.042  % difference -49.30 -71.70  -9.20 0.0229
+ Sensitivity 1 KDIGO-recognized measures only               M2                     105 -0.327 -0.582  -0.071  % difference -52.90 -73.80 -15.10 0.0127
+ Sensitivity 1 KDIGO-recognized measures only               M3                      99 -0.326 -0.594  -0.057  % difference -52.80 -74.50 -12.40 0.0179
+ Sensitivity 2 Tobit regression                             M1                     138 -0.293 -0.498  -0.087  % difference -49.00 -68.20 -18.20 0.0052
+ Sensitivity 2 Tobit regression                             M2                     138 -0.324 -0.531  -0.116  % difference -52.60 -70.60 -23.50 0.0022
+ Sensitivity 2 Tobit regression                             M3                     124 -0.278 -0.492  -0.065  % difference -47.30 -67.80 -13.90 0.0105
+ Sensitivity 3 Excluding borderline concentrations          M2                     134 -0.326 -0.551  -0.100  % difference -52.80 -71.90 -20.60 0.0050
+ Sensitivity 4 Excluding HbA1c outlier                      M3                     124 -0.282 -0.505  -0.059  % difference -47.80 -68.80 -12.70 0.0137
+ Sensitivity 5 Multiple imputation of BMI and HbA1c         M3                     138 -0.327 -0.543  -0.111  % difference -52.90 -71.30 -22.60 0.0033
+ Sensitivity 6 Adding ACEi/ARB and SGLT2i                   M2                     138 -0.322 -0.536  -0.108  % difference -52.40 -70.90 -22.00 0.0035
+ Additional    Robust (HC3) standard errors                 M2                     138 -0.327 -0.530  -0.125  % difference -52.90 -70.50 -25.00 0.0017
+ Additional    Excluding influential observations           M2                     132 -0.357 -0.547  -0.167  % difference -56.10 -71.60 -31.90 0.0003
+ Additional    Concentration-only measures                  M2                      33 -0.351 -0.788   0.087  % difference -55.40 -83.70  22.20 0.1118
+ Additional    Multiple imputation, excluding HbA1c outlier M3                     137 -0.323 -0.537  -0.109  % difference -52.50 -71.00 -22.20 0.0034
+ Additional    First 90 participants (interim analysis)     M2                      90 -0.418 -0.693  -0.143  % difference -61.80 -79.70 -28.10 0.0033
+ Additional    Subsequent 48 participants                   M2                      48 -0.205 -0.565   0.155  % difference -37.70 -72.80  42.80 0.2562
+
+Interaction albuminuria x batch: P = 0.37057 | leave-one-out P range: 0.0010377 - 0.0089864 | residuals, Shapiro-Wilk P = 0.055026 | lowest-quartile threshold: 472.2 U/mL
+
+
+==== 7. SESSION ====
+R version 4.3.3 (2024-02-29)
+Platform: x86_64-pc-linux-gnu (64-bit)
+Running under: Ubuntu 24.04.5 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.0 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8    LC_NUMERIC=C        LC_TIME=C           LC_COLLATE=C        LC_MONETARY=C       LC_MESSAGES=C       LC_PAPER=C          LC_NAME=C          
+ [9] LC_ADDRESS=C        LC_TELEPHONE=C      LC_MEASUREMENT=C    LC_IDENTIFICATION=C
+
+time zone: Europe/Rome
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] sandwich_3.1-0   openxlsx_4.2.5.2 ggplot2_3.4.4    mice_3.16.0      survival_3.5-8   dplyr_1.1.4      readxl_1.4.3    
+
+loaded via a namespace (and not attached):
+ [1] utf8_1.2.4        generics_0.1.3    tidyr_1.3.1       shape_1.4.6       stringi_1.8.3     lattice_0.22-5    lme4_1.1-35.1     magrittr_2.0.3    mitml_0.4-5      
+[10] grid_4.3.3        iterators_1.0.14  cellranger_1.1.0  foreach_1.5.2     jomo_2.7-6        glmnet_4.1-8      Matrix_1.6-5      zip_2.3.1         nnet_7.3-19      
+[19] backports_1.4.1   purrr_1.0.2       fansi_1.0.5       scales_1.3.0      textshaping_0.3.7 codetools_0.2-19  cli_3.6.2         rlang_1.1.3       munsell_0.5.0    
+[28] splines_4.3.3     withr_2.5.0       pan_1.9           tools_4.3.3       nloptr_2.0.3      minqa_1.2.6       colorspace_2.1-0  boot_1.3-30       broom_1.0.5      
+[37] vctrs_0.6.5       R6_2.5.1          rpart_4.1.23      zoo_1.8-12        lifecycle_1.0.4   MASS_7.3-60.0.1   ragg_1.2.7        pkgconfig_2.0.3   pillar_1.9.0     
+[46] gtable_0.3.4      glue_1.7.0        Rcpp_1.0.12       systemfonts_1.0.5 tibble_3.2.1      tidyselect_1.2.0  farver_2.1.1      nlme_3.1-164      compiler_4.3.3   

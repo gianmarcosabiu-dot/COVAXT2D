@@ -1,0 +1,9 @@
+# Individual participant data must never be committed
+*.xlsx
+*.xls
+*.csv
+!flags_template.csv
+*.rds
+*.RData
+.Rhistory
+output/
